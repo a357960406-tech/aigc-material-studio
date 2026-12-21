@@ -18,6 +18,7 @@
 *.db
 *.db-*
 *.log
+*.log.*
 /material-studio/backend/data/
 /material-studio/backend/code/
 /material-studio/backend/temp/
@@ -29,5 +30,8 @@ node_modules/
 .next/
 .ruff_cache/
 .pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
 __pycache__/
 *.tsbuildinfo
