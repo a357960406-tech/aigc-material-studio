@@ -1112,7 +1112,7 @@ export default function Home() {
                       : source === '内置示例' && mode === 'import'
                         ? type === '短视频'
                           ? '三维示意动画 · 540 × 960'
-                          : '内置示例 · 仅供演示'
+                          : '内置示例 · ' + template.title
                         : source === '内置示例' &&
                             file?.type.startsWith('image/') &&
                             catalog.templates.some((t) => t.example?.file === file.name)

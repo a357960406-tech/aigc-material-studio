@@ -4,11 +4,11 @@ Guidance for Claude Code (and other AI coding tools) working in this repository.
 
 ## Project
 
-ShortFilm Agent is a reusable AIGC base used to teach AI product managers. A user request goes through a multi-stage pipeline (script → character/scene design → storyboard → reference images → video → post-production) with a user confirmation stop after each stage. **Scenario packages** (`backend/scenarios/<id>/`) decide which stages a project uses, their names, default params, home-page copy and domain prompts. Students mostly adapt the base by adding scenario packages.
+AIGC 素材工厂 is a marketing workspace for product images, lifestyle scenes and short videos. The studio API handles product briefs, templates, tasks, assets and feedback. The workflow API uses scenario packages in `backend/scenarios/<id>/` to define stages, default parameters and prompts.
 
 - `backend/`: Python FastAPI (uv-managed, Python 3.12)
 - `frontend/`: Next.js 16 + React 19 + Tailwind 4
-- `docs/`: scenarios (reference, tutorial, examples), architecture, configuration, extending, API
+- `docs/`: scenarios (reference and examples), architecture, configuration, extending, API
 - `integrations/agent-skill/`: optional skill for external agents driving the HTTP API
 
 Backend runs at `http://localhost:8000`, frontend at `http://localhost:3000`. Users write in Chinese; UI text is Simplified Chinese.
@@ -21,7 +21,7 @@ cd backend && uv run python api_server.py           # backend only
 cd backend && uv run --extra dev pytest             # backend tests (includes scenario/prompt checks)
 cd frontend && npm run dev                          # frontend dev server
 cd frontend && npx tsc --noEmit && npm run build    # frontend checks (lint has pre-existing errors)
-python3 scripts/new-scenario.py <id> --from <existing> --name <显示名>   # scaffold a scenario
+python3 scripts/new-scenario.py <id> --from <existing> --name <显示名>   # create a scenario
 curl -X POST http://localhost:8000/api/scenarios/reload                  # reload scenarios without restart
 ```
 

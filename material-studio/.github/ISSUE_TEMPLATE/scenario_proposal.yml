@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        场景包是把这个底座改造成某个垂直领域 AIGC 产品的主要方式：一个 `scenario.yaml`，加上可选的 `prompts/` 覆盖和 `agents.py`。
-        字段说明见 `docs/scenarios.md`，上手教程见 `docs/tutorial-first-scenario.md`，内置场景拆解见 `docs/examples.md`。
+        请描述创作场景、预期产物和必要步骤。场景包包含 `scenario.yaml`、可选的 `prompts/` 和 `agents.py`。
+        字段说明见 `docs/scenarios.md`，内置场景拆解见 `docs/examples.md`。
 
         还没开始写也可以提：先把产品想法说清楚，大家可以一起讨论阶段设计。
 
@@ -17,7 +17,7 @@ body:
       label: 当前进度
       options:
         - 只是想法，想先讨论
-        - 已在自己的 fork 里做出来，想分享
+        - 已完成本地验证，可以分享结果
         - 已做出来，准备提 PR 合入
     validations:
       required: true

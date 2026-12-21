@@ -1,20 +1,19 @@
-# 二次开发指南
+# 工作流与模型配置
 
-按改动从小到大排列。大多数领域适配只需要第一节：新增一个场景包。
+本文说明如何配置场景、模型、服务商和各阶段的提示词。
 
-## 新增场景（最常用）
+## 场景配置
 
-把底座改成某个领域的 AIGC 产品（电商广告、漫剧、旅游宣传、海报……），只需在 `backend/scenarios/` 下新增一个场景包：声明阶段组成、默认参数、首页文案，再覆盖几个领域相关的提示词。不需要改 Python 或前端代码。
+在 `backend/scenarios/` 中为场景建立目录，按需设置阶段、默认参数、文案和提示词。可用以下命令创建电商广告场景。
 
 ```bash
 python3 scripts/new-scenario.py my_scenario --from ecommerce_ad --name 我的场景
 ```
 
 - 字段与规则：[scenarios.md](scenarios.md)
-- 手把手教程：[30 分钟做出你的第一个场景](tutorial-first-scenario.md)
 - 内置示例的设计思路：[examples.md](examples.md)
 
-## 换品牌
+## 应用名称与简介
 
 - 后端：`config.yaml` 的 `app.name` / `app.tagline`（或 `SFA_APP_NAME`），影响 API 标题和 HTML 视频模板里的品牌文字。
 - 前端：`NEXT_PUBLIC_APP_NAME`、`NEXT_PUBLIC_APP_TAGLINE`。默认值在 `frontend/config/brand.ts`。CSS 类名统一使用 `sfa-` 前缀，主题样式集中在 `frontend/app/globals.css`。

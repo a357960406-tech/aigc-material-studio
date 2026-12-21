@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Entrypoint for the ShortFilm Agent FastAPI server.
+Entrypoint for the AIGC Material Studio FastAPI server.
 """
 
 import os

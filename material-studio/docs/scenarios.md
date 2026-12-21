@@ -1,9 +1,8 @@
 # 场景包参考
 
-**场景包**是这个底座最主要的扩展方式：一个文件夹就是一个 AIGC 产品场景（电商广告、漫剧、旅游宣传片、商品海报……）。新增一个场景通常**不需要改任何 Python 或前端代码**，只写 YAML 和提示词。
+**场景包**定义电商广告、漫剧、旅游宣传片、商品海报等工作流。每个目录包含 YAML 配置和可选的提示词文件。
 
-- 想快速上手：看 [30 分钟做出你的第一个场景](tutorial-first-scenario.md)
-- 想看现成例子是怎么设计的：看 [示例场景拆解](examples.md)
+参见[内置场景对比](examples.md)与[模型配置](configuration.md)。
 
 ## 目录结构
 
@@ -21,7 +20,7 @@ backend/scenarios/
 
 后端启动时加载 `backend/scenarios/` 下所有带 `scenario.yaml` 的文件夹。某个场景包写错了，只会跳过它并打印错误，不影响其它场景；`GET /api/scenarios` 的 `errors` 字段会列出错误原因。修改后重启后端，或调用 `POST /api/scenarios/reload` 即可生效。
 
-用脚手架复制一个现有场景作为起点：
+以下命令使用电商广告的阶段配置创建宠物食品广告场景。
 
 ```bash
 python3 scripts/new-scenario.py pet_food_ad --from ecommerce_ad --name 宠物食品广告

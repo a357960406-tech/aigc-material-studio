@@ -560,7 +560,7 @@ def submit(
         raise HTTPException(422, "只有视频任务可以指定分镜。")
     samples = [SAMPLE_NAMES.get(hashlib.sha256(data).hexdigest()) for _, _, data in inputs]
     if source == "内置示例" and (not all(samples) or len(inputs) != 1):
-        raise HTTPException(422, "示例仅限单独使用，请核对文件来源。")
+        raise HTTPException(422, "请选择一个内置示例，或重新确认文件来源。")
     batch_id = str(request_id)
     count = max(len(inputs), len(styles))
     ids = [batch_id] + [str(uuid5(request_id, str(i))) for i in range(1, count)]

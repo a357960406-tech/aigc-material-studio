@@ -1,8 +1,6 @@
 # 贡献指南
 
-欢迎！这个仓库是一个 AIGC 产品教学底座：你可以 fork 后把它改造成自己领域的 AI 创作产品（电商广告、漫剧、文旅宣传、商品海报……），也欢迎把好的场景和改进提 PR 回来。
-
-本指南面向第一次参与开源的同学，尽量只讲必要的部分。
+欢迎提交创作台、素材管理、模板和工作流方面的改进。请在提交说明里写明使用场景和验证方法。
 
 > **安全提醒：任何时候都不要把 API Key 粘贴到 Issue、PR、截图、提交记录或聊天里。** 密钥只放在本地的 `backend/config.yaml` 或 `.env` 中，这两个文件已被 git 忽略。
 
@@ -21,13 +19,13 @@ cd backend && uv run --extra dev pytest                     # 后端测试，不
 cd frontend && npx tsc --noEmit -p . && npm run build        # 前端类型检查与构建
 ```
 
-每次 push 和 PR 都会在 GitHub Actions 上自动跑这两项（见 `.github/workflows/ci.yml`）。
+提交前请在本地运行相关检查。
 
 ## 2. 项目地图
 
 | 位置 | 作用 |
 | --- | --- |
-| `backend/scenarios/<id>/` | **场景包**：`scenario.yaml` + 可选 `prompts/` 覆盖 + 可选 `agents.py`，大多数改造只需要动这里 |
+| `backend/scenarios/<id>/` | **场景包**：`scenario.yaml` + 可选 `prompts/` 覆盖 + 可选 `agents.py` |
 | `backend/prompts/<stage>/` | 默认提示词（`*_zh.txt` / `*_en.txt`），场景没覆盖的提示词会回退到这里 |
 | `backend/core/` | 阶段注册表 `stages.py`、工作流引擎 `orchestrator.py`、六个阶段 Agent `agents/` |
 | `backend/models/` + `backend/registry/models.yaml` | 模型客户端与模型注册表 |
@@ -37,7 +35,7 @@ cd frontend && npx tsc --noEmit -p . && npm run build        # 前端类型检�
 
 ## 3. 贡献一个场景（推荐路径）
 
-完整教程见 [docs/tutorial-first-scenario.md](docs/tutorial-first-scenario.md)，字段说明见 [docs/scenarios.md](docs/scenarios.md)，内置场景拆解见 [docs/examples.md](docs/examples.md)。
+字段说明见 [docs/scenarios.md](docs/scenarios.md)，内置场景拆解见 [docs/examples.md](docs/examples.md)。
 
 1. **先开 Issue（可选但推荐）**：用「场景提案 / 分享」模板写下领域、目标用户和阶段设计，方便提前讨论。
 2. **从最接近的内置场景复制一份**：
@@ -54,7 +52,7 @@ cd frontend && npx tsc --noEmit -p . && npm run build        # 前端类型检�
    cd backend && uv run --extra dev pytest tests/test_scenarios.py
    ```
 
-6. **本地实际跑一遍**：重启后端（或调用 `POST /api/scenarios/reload`），在首页选择新场景走完流程，截几张图（首页卡片 + 关键阶段结果）。
+6. **本地实际跑一遍**：重启后端（或调用 `POST /api/scenarios/reload`），用 `GET /api/scenarios` 检查场景列表和 `errors`，再核对阶段顺序与默认参数。
 7. **提交 PR**：按 PR 模板勾选自查清单并附上截图。
 
 ## 4. 代码约定
@@ -76,7 +74,7 @@ cd frontend && npx tsc --noEmit -p . && npm run build        # 前端类型检�
 
 ## 6. 用 AI 编程工具协作
 
-大多数同学会用 Claude Code、Cursor 等 AI 编程工具来改代码，这完全没问题。几点建议：
+使用 AI 编程工具时，请遵循以下约定。
 
 - **先让工具读项目说明**：开始前让它先阅读 `CLAUDE.md`、`AGENTS.md` 和本文件，再动手。例如：「先读 CLAUDE.md 和 CONTRIBUTING.md，然后帮我基于 ecommerce_ad 新建一个宠物食品广告场景」。
 - **把改动范围说清楚**：做场景时明确告诉它「只改 `backend/scenarios/<id>/`」，避免它顺手改动核心代码。

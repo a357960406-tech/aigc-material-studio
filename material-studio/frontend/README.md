@@ -1,11 +1,11 @@
-# ShortFilm Agent — Frontend
+# AIGC Material Studio frontend
 
-Web UI for **ShortFilm Agent**（AI 短片创作 Agent）: chat-driven short-film creation, one-click pipelines and a sandbox workbench. Built with Next.js 16, React 19 and Tailwind CSS 4. It talks to the Python backend in `../backend`.
+The workspace uses Next.js 16, React 19 and Tailwind CSS 4. The local version connects to the FastAPI service in [../backend](../backend). The [public demo](https://a357960406-tech.github.io/aigc-material-studio/) uses built-in examples and browser storage.
 
 ## Commands
 
 ```bash
-npm install        # install dependencies
+npm ci             # install dependencies
 npm run dev        # dev server on http://localhost:3000
 npm run lint       # ESLint
 npm run build      # production build
@@ -20,23 +20,19 @@ Copy `.env.example` to `.env.local` and adjust. All of these are read at **build
 | --- | --- | --- |
 | `BACKEND_API_URL` | `http://127.0.0.1:8000` | Target of the `/api/*` and `/code/*` rewrites in `next.config.ts` |
 | `NEXT_PUBLIC_API_URL` | `http://127.0.0.1:8000` | Base URL the browser uses for direct SSE streaming connections |
-| `NEXT_PUBLIC_APP_NAME` | `ShortFilm Agent` | Product name (page title, sidebar, top bar) |
-| `NEXT_PUBLIC_APP_TAGLINE` | `AI 短片创作 Agent` | Tagline / meta description |
+| `NEXT_PUBLIC_APP_NAME` | `AIGC素材工厂` | Page title |
+| `NEXT_PUBLIC_APP_TAGLINE` | `海外营销素材工作台` | Tagline / meta description |
 
-## Branding
+## Social previews
 
-Branding lives in `config/brand.ts` (`brand.name`, `brand.tagline`, `brand.storagePrefix`). To re-skin:
-
-- set the `NEXT_PUBLIC_APP_*` variables, or edit the defaults in `config/brand.ts`;
-- theme styles use the `sfa-` class prefix in `app/globals.css`;
-- localStorage keys are namespaced with `brand.storagePrefix` (default `sfa`).
+The gallery pairs each TikTok link in [studioReferences.ts](app/studioReferences.ts) with a local five-second clip or animated cover. The full post opens on TikTok. Keep preview assets in [public/template-previews](public/template-previews) and include new clips in the [static export](../scripts/build_public_demo.py).
 
 ## Docker
 
 ```bash
-docker build -t shortfilm-agent-frontend \
+docker build -t aigc-material-studio-frontend \
   --build-arg BACKEND_API_URL=http://backend:8000 \
   --build-arg NEXT_PUBLIC_API_URL=http://localhost:8000 \
   .
-docker run -p 3000:3000 shortfilm-agent-frontend
+docker run -p 3000:3000 aigc-material-studio-frontend
 ```
