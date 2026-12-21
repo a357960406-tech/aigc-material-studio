@@ -1,0 +1,3 @@
+:HL["/aigc-material-studio/_next/static/css/06681f3390dfd2fa.css","style"]
+:HL["/aigc-material-studio/_next/static/css/53106cbc4577ba87.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"qL4wMevpmuHt7XEI8grXk"}
