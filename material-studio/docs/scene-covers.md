@@ -1,0 +1,19 @@
+# 场景图模板封面
+
+这四张封面使用内置 imagegen 生成，保留原构图并转换为 WebP 存放在 `frontend/public/template-previews/`。以下为每幅图的生成提示词。
+
+## [scene-camp.webp](../frontend/public/template-previews/scene-camp.webp)
+
+Use case: ads-marketing. Create one portrait 4:5 luxury editorial product photograph for a clickable overseas lifestyle advertising template. Show the actual usage setting clearly, realistic natural textures, beautiful live-action look, eye-catching separation at thumbnail scale. Full color image edge to edge, main product entirely in central 60% of frame, prominent and completely visible. No people, no logo, no text, no lettering, no watermark, no illustration, no collage. A single lit vintage olive green portable LED camping lantern with carry handle and ribbed luminous warm glass, on a weathered timber camp table at dusk by a turquoise alpine lake. Pine trees, distant mountains and a softly blurred small canvas tent with a warm light behind it. A little enamel mug at the edge. Deep teal blue hour, glowing amber, cinematic contrast. Candid summer evening.
+
+## [scene-coast.webp](../frontend/public/template-previews/scene-coast.webp)
+
+Use case: ads-marketing. Create one portrait 4:5 luxury editorial product photograph for a clickable overseas lifestyle advertising template. Show the actual usage setting clearly, realistic natural textures, beautiful live-action look, eye-catching separation at thumbnail scale. Full color image edge to edge, main product entirely in central 60% of frame, prominent and completely visible. No people, no logo, no text, no lettering, no watermark, no illustration, no collage. One cold, tall, slim sky-blue aluminium soda can with a simple crisp yellow disc and two white curved graphic wave bands, absolutely no writing, covered in condensation, upright and slightly nestled into the wet sand at a stunning bright sunny Mediterranean beach. Sparkling foam at the edge of gentle waves washes around the base. Sharp summer shadows, fresh lemon wedge nearby. Sky, turquoise and sand. Low camera angle.
+
+## [scene-bath.webp](../frontend/public/template-previews/scene-bath.webp)
+
+Use case: ads-marketing. Create one portrait 4:5 luxury editorial product photograph for a clickable overseas lifestyle advertising template. Show the actual usage setting clearly, realistic natural textures, beautiful live-action look, eye-catching separation at thumbnail scale. Full color image edge to edge, main product entirely in central 60% of frame, prominent and completely visible. No people, no logo, no text, no lettering, no watermark, no illustration, no collage. An elegant ivory ceramic hand soap dispenser with a ribbed body and brass pump on a honey travertine vanity next to a white sink, rolled sage hand towel, subtle green branch reflected in a round mirror, sun-dappled white tile wall. Offset long morning light, caustics, tactile intimate real bathroom, airy palette with leafy shadow. Product in sharp focus.
+
+## [scene-desk.webp](../frontend/public/template-previews/scene-desk.webp)
+
+Use case: ads-marketing. Create one portrait 4:5 luxury editorial product photograph for a clickable overseas lifestyle advertising template. Show the actual usage setting clearly, realistic natural textures, beautiful live-action look, eye-catching separation at thumbnail scale. Full color image edge to edge, main product entirely in central 60% of frame, prominent and completely visible. No people, no logo, no text, no lettering, no watermark, no illustration, no collage. Close-up of a beautifully designed compact retro wireless desktop speaker with a terracotta orange body, perforated grille, two tiny metal knobs, on a rich walnut desktop, next to a partially visible cream computer keyboard, record sleeve without text, silver laptop, blurred monstera leaf and burnt orange afternoon light falling through venetian blinds. A lived-in creative home studio. High contrast, tactile rich details.

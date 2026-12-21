@@ -1,0 +1,32 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/material-studio/backend/config.yaml
+/material-studio/backend/registry/models.local.yaml
+
+# Workspace data and local output
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+/material-studio/backend/data/
+/material-studio/backend/code/
+/material-studio/backend/temp/
+
+# Dependencies and caches
+.DS_Store
+.venv/
+node_modules/
+.next/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+*.tsbuildinfo

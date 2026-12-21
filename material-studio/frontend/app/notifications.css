@@ -1,0 +1,75 @@
+.studio-profile-tools {display:flex;align-items:center;gap:14px}
+.inbox-bell {
+  position:relative;flex:none;width:39px;height:39px;display:grid;place-items:center;
+  border-radius:50%;border:1px solid #3a3d42;background:#1d1f22;color:#e6e9eb;
+}
+.inbox-bell:has(.inbox-counter) {color:var(--aqua)}
+.inbox-bell:is(:hover,:focus-visible),.inbox-bell:has(+ .inbox-panel:popover-open) {
+  background:#223638;border-color:#4f8587;color:var(--aqua);
+}
+.inbox-counter {
+  display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;
+  padding:0 5px;border-radius:999px;background:var(--aqua);color:#102126;
+  font-size:11px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;
+}
+.inbox-bell .inbox-counter {position:absolute;top:-5px;right:-5px;box-shadow:0 0 0 2px #131416}
+.inbox-panel {
+  position:fixed;inset:auto 14px auto auto;top:78px;width:min(358px,calc(100vw - 30px));
+  padding:0;margin:0;overflow:hidden;border:1px solid #3a3d42;border-radius:25px;
+  background:#202124;color:#f5f5f6;box-shadow:0 16px 46px #0006;font-size:14px;
+}
+.inbox-panel:popover-open {display:flex;flex-direction:column}
+.inbox-tabs,.inbox-footer,.inbox-alert,.inbox-title,.inbox-meta,.inbox-meta span,.inbox-footer button {
+  display:flex;align-items:center;
+}
+.inbox-tabs {flex:none;padding:9px 15px;gap:5px;background:#191b1e}
+.inbox-tabs button {
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:7px 4px;flex:1;border-radius:999px;color:var(--muted);font-weight:600;
+}
+.inbox-tabs button[aria-pressed=true] {background:#223638;color:#c1fcfb}
+.inbox-tabs button:hover,.inbox-footer button:enabled {color:var(--aqua)}
+.inbox-footer button:enabled:hover {color:#c1fcfb}
+.inbox-list {overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#48484a transparent}
+.inbox-item {display:block;position:relative;text-align:left;width:100%;padding:17px 20px 15px}
+.inbox-item + .inbox-item::before {content:"";position:absolute;inset:0 20px auto;height:1px;background:#383b40}
+.inbox-item:hover {background:#292c30}
+.studio .inbox-item:focus-visible {outline-offset:-3px}
+.inbox-cover {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  aspect-ratio:2.18;border-radius:13px;margin:2px 0 14px;
+  background:linear-gradient(125deg,#1529339e,#2d535b55),url('/template-previews/vial-line.webp') center 48%/cover;
+  color:#fff;text-shadow:0 1px 8px #0e263dbf;
+}
+.inbox-cover b {font-size:22px;font-weight:700;letter-spacing:.045em}
+.inbox-cover span {font-size:12px;letter-spacing:.09em;font-weight:550}
+.inbox-title {gap:8px}
+.inbox-title strong {font-size:15px;font-weight:620;line-height:1.5;overflow-wrap:anywhere}
+.inbox-dot {flex:none;background:var(--aqua);border-radius:50%;width:8px;height:8px}
+.inbox-copy {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;margin:6px 0 10px;color:#b9b9be;font-size:13px;line-height:1.72}
+.inbox-meta,.inbox-footer,.inbox-alert {justify-content:space-between;color:var(--muted);font-size:12px}
+.inbox-meta span {gap:2px;color:#c1c2c6}
+.inbox-item:hover .inbox-meta span {color:var(--aqua)}
+.inbox-footer {border-top:1px solid var(--line);background:#191b1e;padding:7px 20px}
+.inbox-footer button {gap:5px;color:#c6c7ca;min-height:30px}
+.inbox-empty {min-height:215px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#a9a9b0;font-size:13px;padding:26px;text-align:center}
+.inbox-empty strong {color:#e5e5e7;font-size:15px;margin-top:4px}
+.inbox-alert {padding:12px 20px;color:#edc893}
+.inbox-alert button {color:#eee}
+@container (max-width:530px) {
+  .studio-profile-tools {gap:10px}
+  .inbox-bell {width:36px;height:36px}
+}
+@container (max-width:430px) {
+  .studio-profile-tools .studio-user {width:36px;height:36px;min-height:36px;padding:0;justify-content:center}
+  .studio-profile-tools .studio-user :is(span:not(.profile-icon),.lucide-chevron-down) {display:none}
+}
+@container (max-width:340px) {
+  .studio .mode-bar .choice {padding-inline:7px}
+  .mode-bar {gap:6px}
+}
+@media(max-width:640px) {
+ .record-controls .examples-toggle {margin-right:auto}
+ .record-controls:has(.inbox-bell) {gap:10px}
+ .template-actions .inbox-bell {margin-left:auto}
+}

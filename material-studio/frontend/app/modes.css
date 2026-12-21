@@ -1,0 +1,108 @@
+/* Intent-specific controls, shared between the composer and the plan editor. */
+.workbench .composer-heading {margin:clamp(22px,4vh,46px) auto 22px}
+.studio .composer textarea {min-height:76px; font-size:15px}
+.studio .composer .continue-button {
+  width:auto;min-height:35px;padding:7px 14px 7px 17px;border-radius:11px;
+  background:#cff7f5;color:#122326;font-weight:600;font-size:13px;white-space:nowrap
+}
+.studio .composer .continue-button:enabled:hover {background:#e4ffff}
+.studio .composer .continue-button:disabled {background:#323438;color:#979ba2;opacity:1}
+.plan-footer .submit-hint {display:block;margin-bottom:8px;font-size:12px}
+.photo-controls,.photo-option,.scene-positions,.track-head,.track-head>span,.clip-actions,.clip-stage>span,.clip-manager .primary{
+  display:flex;align-items:center;gap:8px;
+}
+.photo-controls{flex-wrap:wrap;margin-bottom:16px}
+.studio .photo-controls label,.scene-positions{
+  position:relative;display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;min-height:33px;padding:6px 10px;
+  background:#282a2e;color:#d6d9df;border:1px solid #3b3e44;border-radius:9px
+}
+.photo-option svg:first-child,.track-head svg,.clip-drop svg,.studio .clip-action svg {color:var(--aqua)}
+.photo-option svg:last-of-type {color:#989fa7}
+.studio .photo-option:focus-within,.studio .photo-option:hover {border-color:#79b2b3}
+.studio .photo-option select {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.scene-positions{padding:3px;gap:1px}
+.scene-positions button{padding:3px 7px;border-radius:6px}
+.scene-positions button:hover{color:white}
+.scene-positions button[aria-pressed=true]{background:#334d50;color:#abf5f3}
+.scene-positions button:first-child{padding-inline:6px}
+.composer-tools {padding-top:12px;border-top:1px solid #383a3f}
+.composer .template-trigger,.composer .save-trigger{font-size:13px}
+.workbench-inner[data-kind="场景图"] .quick-templates button{
+  position:relative;display:block;overflow:hidden;padding:0;border:0;height:clamp(88px,15cqw,128px)
+}
+.workbench-inner[data-kind="场景图"] .quick-templates img.cover-media {width:100%;height:100%;border-radius:0}
+.workbench-inner[data-kind="场景图"] .quick-templates span {
+  position:absolute;inset:auto 0 0;padding:22px 10px 8px;text-align:left;color:white;
+  background:linear-gradient(transparent,#0b0c10b8);font-weight:600
+}
+.quick-templates button[aria-pressed=true]{outline:1px solid #65cecb;outline-offset:1px}
+.quick-templates button:focus-visible{outline:2px solid white;outline-offset:2px}
+.director-track{margin:2px 0 15px}
+.track-head{justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px}
+.track-head small{font-size:12px;font-weight:400}
+.studio .clip-action {display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 10px;white-space:nowrap}
+.track-head .clip-action {background:transparent;color:#a6e8e7;border:0;padding:5px 0}
+.track-head .clip-action:hover{color:white}
+.track-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.track-cells button {
+  position:relative;display:flex;align-items:center;gap:10px;overflow:hidden;
+  border:1px solid #3e4248;border-radius:9px;background:#292b2f;text-align:left
+}
+.track-cells button:hover{background:#32383b;border-color:#568285}
+.track-cells video {width:34%;height:60px;object-fit:cover;pointer-events:none}
+.track-cells span{min-width:0;font-size:13px;padding-right:5px}
+.track-cells small{font-size:11px;font-variant-numeric:tabular-nums}
+.track-cells b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio .clip-manager{width:min(94vw,720px)}
+.clip-panel{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;
+  padding:18px;min-width:0;margin:0;border:none
+}
+.clip-stage {position:relative;align-self:stretch;background:#0c0d0e;min-height:330px;border-radius:13px;overflow:hidden;display:grid;place-items:center}
+.clip-stage video{position:absolute;width:100%;height:100%;object-fit:contain}
+.clip-stage>span{position:absolute;top:10px;left:10px;background:#101113ad;color:white;border-radius:7px;z-index:1;padding:4px 9px;font-size:12px;pointer-events:none}
+.clip-settings{min-width:0;display:flex;flex-direction:column;gap:13px}
+.clip-settings :is(p,small),.clip-stage p{font-size:12px;line-height:1.7;color:#b9bec7;overflow-wrap:anywhere}
+.clip-stage p{padding:18px}
+.studio .clip-settings input[hidden]{display:none}
+.clip-settings p.plan-error {color:#ffc493;padding:10px 12px;margin:0}
+.clip-drop {
+  padding:17px 10px;border:1px dashed #52595f;display:grid;justify-items:center;gap:4px;
+  color:#e4e7ec;background:#141618;border-radius:10px
+}
+.clip-drop b {overflow-wrap:anywhere;font-weight:500;font-size:13px}
+.clip-drop:hover,.clip-drop:focus-visible{background:#20292c;border-color:#5e9699}
+.studio .clip-trim input[type=range] {padding:0;accent-color:var(--aqua);cursor:pointer}
+.clip-actions{margin-top:auto;justify-content:flex-end;gap:12px}
+.clip-actions .text-action{margin-right:auto;font-size:12px}
+.clip-actions .primary{font-size:13px;white-space:nowrap;justify-content:center;background:#caf8f7;color:#172021}
+.clip-manager .primary:disabled {opacity:.47;cursor:not-allowed}
+@media(max-width:640px){
+  .clip-panel{grid-template-columns:1fr;gap:12px;padding:14px}
+  .clip-stage{min-height:clamp(145px,28dvh,260px)}
+  .clip-settings{gap:10px}
+  .clip-drop{padding:12px}
+}
+@container (max-width:530px){
+ .studio .composer .continue-button {font-size:12px;padding:7px 11px}
+ .track-cells button {gap:6px}
+ .track-cells video{height:54px;width:28%}
+ .track-cells span{font-size:11px}
+ .track-head small{font-size:11px}
+ .workbench-inner[data-kind="场景图"] .quick-templates span{font-size:11px;text-align:center;padding-inline:0}
+}
+@media(max-width:480px){
+  .photo-controls {gap:5px}
+  .studio .photo-controls label{padding:6px;font-size:11px;gap:4px}
+  .studio .photo-option svg:first-child,.composer-tools .save-trigger svg{display:none}
+  .composer .composer-tools{gap:6px}
+  .composer .template-trigger{padding:6px 7px}
+  .scene-positions button{padding-inline:5px}
+  .track-cells {gap:9px}
+  .track-cells button {display:grid;gap:0}
+  .track-cells video{width:100%;height:42px}
+  .track-cells span{padding:2px 5px 5px}
+  .studio .composer .continue-button svg{display:none}
+}
+
