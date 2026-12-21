@@ -1,3 +1,3 @@
 :HL["/aigc-material-studio/_next/static/css/06681f3390dfd2fa.css","style"]
-:HL["/aigc-material-studio/_next/static/css/53106cbc4577ba87.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"settings","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"qL4wMevpmuHt7XEI8grXk"}
+:HL["/aigc-material-studio/_next/static/css/ba3304d499197cfb.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"settings","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"tjh8394z6Qdw2gjUI9JB6"}
