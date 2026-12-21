@@ -10,6 +10,8 @@
 
 站点内置 28 个模板、20 份素材和 2 条异常任务示例。访客的导入、方案与反馈只保存在当前浏览器。演示版提供文案和文件格式预检，真实模型生成、画面检查和实拍替换需使用本地版。
 
+「社媒爆款」展示 5 秒循环的品类动效。点击卡片可放大预览，点击右上角的箭头可在新标签页查看 TikTok 原视频。
+
 ## 在 macOS 上运行
 
 准备好 uv 和 Node.js 20.9 或更高版本。在仓库根目录执行以下命令。
@@ -37,5 +39,3 @@
 ```bash
 material-studio/backend/.venv/bin/python material-studio/scripts/build_public_demo.py ./demo-site --base /aigc-material-studio
 ```
-
-项目基于 [ShortFilm Agent](material-studio/README.md) 开发，保留了[底座许可证及署名](material-studio/LICENSE)。
