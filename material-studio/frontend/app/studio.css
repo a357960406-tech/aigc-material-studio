@@ -403,41 +403,62 @@ body:has(.remix-dialog[open]) {overflow:hidden}
 .profile-line strong {overflow-wrap:anywhere}
 .account-panel .plain-btn {width:100%}
 
-/* TikTok owns playback. The still remains visible until playback actually starts. */
+/* Local social previews keep moving even while a video buffers. */
 .shelf-post {min-width:0}
 .shelf-post .shelf-cover::after {pointer-events:none}
-.post-open,.shelf-post iframe {position:absolute;inset:0;width:100%;height:100%;border:0}
-.shelf-post iframe {pointer-events:none;opacity:0}
-.shelf-post iframe.playing {opacity:1}
+.post-open,.social-loop,.social-art,.social-loop video {position:absolute;inset:0;width:100%;height:100%;border:0}
+.social-loop {overflow:hidden;pointer-events:none;isolation:isolate}
+.social-loop :is(img,video) {object-fit:cover}
+.social-loop video {opacity:0}
+.social-loop[data-video=true] video {opacity:1}
+.social-loop[data-video=true] .social-art {display:none}
+.social-art {animation:social-focus 5s ease-in-out infinite}
+.social-art::after {
+  content:"";position:absolute;inset:-10% -65%;mix-blend-mode:screen;
+  background:linear-gradient(108deg,transparent 39%,#ffeed442 50%,transparent 61%);
+  animation:social-shine 5s ease-in-out infinite;
+}
+.motion-scene-desk .social-art {transform-origin:34% 61%}
+.motion-scene-desk .social-art::after {
+  inset:0;background:radial-gradient(ellipse at 61% 47%,#ffb45080,transparent 52%);
+  animation-name:social-pulse;
+}
+.motion-texture-1 .social-art {transform-origin:75% 38%}
+.motion-scene-bath .social-art {transform-origin:36% 66%}
+.motion-scene-bath .social-art::after {
+  background:repeating-linear-gradient(122deg,transparent 0 14%,#fff5cc40 19%,transparent 29%);
+  animation-name:social-sun;
+}
+.social-loop[data-active=false] .social-art,.social-loop[data-active=false] .social-art::after {animation-play-state:paused}
+@media (prefers-reduced-motion:reduce) {
+ .social-loop[data-active=true] .social-art,.social-loop[data-active=true] .social-art::after {
+   animation-duration:5s !important;animation-iteration-count:infinite !important;
+ }
+}
+@keyframes social-focus {0%,100% {transform:scale(1)} 50% {transform:scale(1.14)}}
+@keyframes social-shine {0%,100% {transform:translateX(-45%);opacity:0} 22%,58% {opacity:1} 78% {transform:translateX(45%);opacity:0}}
+@keyframes social-pulse {0%,30%,53%,100% {opacity:.05;transform:scale(.8)} 20%,43%,68% {opacity:.85;transform:scale(1.18)}}
+@keyframes social-sun {0%,100% {transform:translateX(-12%)} 50% {transform:translateX(12%)}}
 .shelf-post .post-open:focus-visible {outline-offset:-3px}
 .shelf-post .cover-action:hover {background:var(--aqua);color:#121315}
-.post-play {position:absolute;bottom:8px;left:8px;border-radius:20px;background:#141417b8;backdrop-filter:blur(8px);color:white;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;font-size:12px}
+.post-play {position:absolute;z-index:1;bottom:8px;left:8px;border-radius:20px;background:#141417b8;backdrop-filter:blur(8px);color:white;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;font-size:12px}
 .post-play:hover {background:#101214}
-.post-error {position:absolute;inset:0;text-align:center;display:grid;place-content:center;color:white;background:#11131799;font-size:13px}
 .post-title {display:block;width:100%;text-align:left}
 .shelf-actions {display:flex;align-items:center;gap:16px;margin-left:auto}
 html:has(.post-detail[open]) {overflow:hidden;scrollbar-gutter:stable}
 .post-detail {width:min(92vw,410px);max-height:94dvh}
-.post-toolbar,.post-toolbar :is(a,button),.post-status a {display:flex;align-items:center;gap:6px}
+.post-toolbar,.post-toolbar :is(a,button) {display:flex;align-items:center;gap:6px}
 .post-toolbar {position:sticky;top:0;z-index:1;justify-content:space-between;padding:10px 14px;background:#1a1b1e}
 .post-toolbar button {min-height:36px;border-radius:9px;padding:0 10px;background:#2b2d31;font-weight:550}
 .post-toolbar button:hover {background:#383b40}
 .post-toolbar a {font-size:13px;color:var(--aqua);min-height:36px}
 .post-screen {position:relative;width:100%;aspect-ratio:9/16;max-height:calc(94dvh - 134px);background:#0e0f10;overflow:hidden}
-.post-screen iframe {width:100%;height:100%;border:0}
-.post-screen img {object-fit:cover;opacity:.38}
-.post-status {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#10111355}
-.post-status a {padding:8px 14px;border-radius:10px;background:#e7f6f6;color:#182124;font-weight:550}
 .post-credits {padding:10px 16px 14px}
 .post-credits h2 {font-size:16px;margin:0}
 .post-credits small {font-size:13px}
 @media(max-width:360px) {
  .post-toolbar {padding-inline:9px}
  .post-toolbar :is(button,a) {font-size:12px;gap:3px}
-}
-.preview-limit {font-size:13px;color:#e4cda5;background:#2c261d;padding:9px 12px;margin:0 0 14px;border-radius:9px}
-@media(hover:hover) {
- .shelf-cover:not(:hover,:focus-within) .post-error {opacity:0}
 }
 .post-title:hover {color:var(--aqua)}
 @container (max-width:740px) {

@@ -1,4 +1,4 @@
-// Use the original post for playback. Local images are category illustrations only.
+// Each preview is a five-second studio clip or animated cover. Only href points to the creator’s post.
 export const references = {
   社媒爆款: [
     {
@@ -6,6 +6,7 @@ export const references = {
       title: '摩卡壶冲煮演示',
       brand: '摩卡壶',
       cover: 'espresso',
+      preview: 'social-espresso',
       href: 'https://www.tiktok.com/@madelynndiede/video/7639932685774753054',
     },
     {
@@ -13,6 +14,7 @@ export const references = {
       title: '护发精油使用实测',
       brand: 'Mise En Scène',
       cover: 'serum',
+      preview: 'social-serum',
       href: 'https://www.tiktok.com/@erica.syl/video/7338858258737712426',
     },
     {
@@ -27,6 +29,7 @@ export const references = {
       title: '彩玻台灯点亮效果',
       brand: 'Tiffany 风格台灯',
       cover: 'studio-0',
+      preview: 'studio',
       href: 'https://www.tiktok.com/@_avainnyc/video/7527460390473649439',
     },
     {
@@ -34,6 +37,7 @@ export const references = {
       title: '旋转烛台的光影',
       brand: '旋转烛台',
       cover: 'candlelight',
+      preview: 'social-candlelight',
       href: 'https://www.tiktok.com/@smokeysmom8/video/7648464469382663455',
     },
     {
@@ -55,6 +59,7 @@ export const references = {
       title: '冷萃咖啡壶怎么用',
       brand: 'Takeya',
       cover: 'life-0',
+      preview: 'life',
       href: 'https://www.tiktok.com/@yearofclaude/video/6978100945955605766',
     },
   ],

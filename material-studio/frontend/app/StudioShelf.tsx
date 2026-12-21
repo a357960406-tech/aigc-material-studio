@@ -13,7 +13,7 @@ import {
 import { Media, RecordDialog } from './Records';
 import { previewRoot, type Asset } from './presets';
 import { references } from './studioReferences';
-import { TikTokDetail, TikTokPreview, type Post, type PreviewPolicy } from './TikTokPreview';
+import { TikTokDetail, TikTokPreview, type Post } from './TikTokPreview';
 
 type Section = '最近创作' | keyof typeof references;
 type Props = {
@@ -34,13 +34,6 @@ function ReferenceGrid({ section }: { section: keyof typeof references }) {
   const [category, setCategory] = useState('全部');
   const [query, setQuery] = useState('');
   const [post, setPost] = useState<Post | null>(null);
-  const [policy, setPolicy] = useState<PreviewPolicy>('auto');
-  useEffect(() => {
-    if (policy !== 'limited') return;
-    // After a cooldown, allow individual retries without reloading the whole grid.
-    const timer = window.setTimeout(() => setPolicy('manual'), 60_000);
-    return () => window.clearTimeout(timer);
-  }, [policy]);
   const [searching, setSearching] = useState(false);
   const items = references[section];
   const categories = ['全部', ...new Set(items.map((item) => item.category))];
@@ -91,27 +84,11 @@ function ReferenceGrid({ section }: { section: keyof typeof references }) {
           onChange={(e) => setQuery(e.target.value)}
         />
       )}
-      {policy !== 'auto' && (
-        <p role="status" className="preview-limit">
-          {policy === 'limited'
-            ? 'TikTok 暂时限制预览，可点卡片右上角的箭头查看原视频。'
-            : '自动加载已暂停，可单独点击预览或打开原视频。'}
-        </p>
-      )}
       {visible.length ? (
         <div className="shelf-grid">
-          {visible.map((item, index) => {
+          {visible.map((item) => {
             if (section === '社媒爆款')
-              return (
-                <TikTokPreview
-                  key={item.href}
-                  item={item}
-                  index={index}
-                  onView={setPost}
-                  policy={policy}
-                  onLimit={setPolicy}
-                />
-              );
+              return <TikTokPreview key={item.href} item={item} onView={setPost} />;
             const site = item.href.includes('behance.net') ? 'Behance' : 'Dieline';
             return (
               <a
@@ -152,17 +129,10 @@ function ReferenceGrid({ section }: { section: keyof typeof references }) {
           </button>
         </div>
       )}
-      {post && (
-        <TikTokDetail
-          item={post}
-          limited={policy === 'limited'}
-          onLimit={setPolicy}
-          onClose={() => setPost(null)}
-        />
-      )}
+      {post && <TikTokDetail item={post} onClose={() => setPost(null)} />}
       <p className="shelf-caption">
         {section === '社媒爆款'
-          ? '精选商品视频，非实时排行。默认静音循环播放前 5 秒，点击卡片查看完整视频。封面为品类示意图。'
+          ? '精选商品案例，非实时排行。卡片循环展示 5 秒品类动效，点击可放大，右上角箭头打开 TikTok 原视频。'
           : '封面为品类示意图，点击卡片在新标签页查看原作。'}
       </p>
     </>

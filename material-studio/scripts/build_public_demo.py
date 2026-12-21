@@ -111,6 +111,9 @@ def package_demo(output, base):
                 files.add(t["base"] + ".mp4")
             if "example" in t:
                 files.add(t["example"]["file"])
+        # Include only the local clips used by the social gallery.
+        for clip in ("social-espresso", "social-serum", "social-candlelight", "life", "studio"):
+            files.add(clip + ".mp4")
         for name in sorted(files):
             if Path(name).name != name or not name.endswith(
                 (".mp4", ".webp", ".png", ".jpg")
