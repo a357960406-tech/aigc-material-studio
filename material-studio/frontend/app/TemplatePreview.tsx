@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { clipUrl, type Template } from './presets';
+import { previewRoot, clipUrl, type Template } from './presets';
 
 export function TemplatePreview({
   template,
@@ -18,12 +18,12 @@ export function TemplatePreview({
   const { kind, title } = template;
   const ref = useRef<HTMLVideoElement>(null);
   const isVideo = kind === '短视频';
-  const base = '/template-previews/' + template.base;
+  const base = previewRoot + template.base;
   const movie = template.clip ? clipUrl(template.clip) : base + '.mp4';
   const poster = template.clip
     ? clipUrl(template.clip, 'poster')
     : template.cover
-      ? '/template-previews/' + template.cover
+      ? previewRoot + template.cover
       : base + '.webp';
 
   useEffect(() => {

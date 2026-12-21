@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, LoaderCircle, Play, Pause, RotateCw } from 'lucide-react';
 import Image from 'next/image';
+import { previewRoot } from './presets';
 import type { references } from './studioReferences';
 
 const origin = 'https://www.tiktok.com';
@@ -74,7 +75,7 @@ export function TikTokDetail({
       <div className="post-screen">
         {status !== 'ready' && (
           <>
-            <Image unoptimized fill src={'/template-previews/' + item.cover + '.webp'} alt="" />
+            <Image unoptimized fill src={previewRoot + item.cover + '.webp'} alt="" />
             <div className="post-status" role="status">
               {status === 'loading' ? (
                 <>
@@ -255,7 +256,7 @@ export function TikTokPreview({
   return (
     <article className="shelf-post">
       <div className="shelf-cover" ref={cover}>
-        <Image unoptimized fill src={'/template-previews/' + item.cover + '.webp'} alt="" />
+        <Image unoptimized fill src={previewRoot + item.cover + '.webp'} alt="" />
         {(active || status === 'ready') && (
           <iframe
             title={item.title + ' 静音预览'}

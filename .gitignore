@@ -10,6 +10,7 @@
 /material-studio/backend/registry/models.local.yaml
 
 # Workspace data and local output
+/demo-site/
 *.sqlite
 *.sqlite3
 *.sqlite-*

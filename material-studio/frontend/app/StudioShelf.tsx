@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { Media, RecordDialog } from './Records';
-import type { Asset } from './presets';
+import { previewRoot, type Asset } from './presets';
 import { references } from './studioReferences';
 import { TikTokDetail, TikTokPreview, type Post, type PreviewPolicy } from './TikTokPreview';
 
@@ -125,7 +125,7 @@ function ReferenceGrid({ section }: { section: keyof typeof references }) {
                   <Image
                     unoptimized
                     fill
-                    src={'/template-previews/' + item.cover + '.webp'}
+                    src={previewRoot + item.cover + '.webp'}
                     alt=""
                   />
                   <span className="cover-tag">{site}</span>

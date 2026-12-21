@@ -1,4 +1,4 @@
-import { studioRequest } from './presets';
+import { publicDemo, studioRequest } from './presets';
 // Sample the central area to describe visible colours, without inferring materials or performance.
 async function palette(file: File) {
   const image = await createImageBitmap(file);
@@ -31,7 +31,8 @@ async function palette(file: File) {
     else {
       const hue =
         (360 +
-          60 * (max === r ? (g - b) / range : max === g ? 2 + (b - r) / range : 4 + (r - g) / range)) %
+          60 *
+            (max === r ? (g - b) / range : max === g ? 2 + (b - r) / range : 4 + (r - g) / range)) %
         360;
       color =
         hue < 15 || hue >= 345
@@ -65,11 +66,15 @@ export async function photoDraft(file: File, ai = false) {
       body: file,
     });
   const colors = await palette(file);
-  const parts = colors.length ? ['画面中央以' + colors.join('、') + '色调为主，可突出商品配色。'] : [];
+  const parts = colors.length
+    ? ['画面中央以' + colors.join('、') + '色调为主，可突出商品配色。']
+    : [];
   let method = '画面取色';
   try {
-    const res = await fetch('/api/studio/visual-features', { method: 'POST', body: file });
-    if (res.ok) {
+    const res = publicDemo
+      ? null
+      : await fetch('/api/studio/visual-features', { method: 'POST', body: file });
+    if (res?.ok) {
       const { words, labels } = (await res.json()) as { words: string[]; labels: string[] };
       if (words.length)
         parts.push('图中可见文字「' + words.slice(0, 3).join(' / ') + '」，请核对后使用。');

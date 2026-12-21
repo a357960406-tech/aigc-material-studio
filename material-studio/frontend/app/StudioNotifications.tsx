@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Bell, CheckCheck, ChevronRight, Inbox, LoaderCircle } from 'lucide-react';
 import { inboxHeaders } from './StudioAccount';
-import { studioRequest } from './presets';
+import { studioRequest, previewRoot } from './presets';
 import './notifications.css';
 
 const sections = { system: '系统通知', personal: '个人消息' };
@@ -222,7 +222,13 @@ export function StudioNotifications({
               onClick={() => void mark([m], m)}
             >
               {m.target === 'video' && (
-                <span className="inbox-cover" aria-hidden="true">
+                <span
+                  className="inbox-cover"
+                  aria-hidden="true"
+                  style={{
+                    backgroundImage: `linear-gradient(125deg,#1529339e,#2d535b55),url(${previewRoot}vial-line.webp)`,
+                  }}
+                >
                   <b>短视频分镜</b>
                   <span>8 秒 · 3 个镜头</span>
                 </span>

@@ -1,7 +1,7 @@
 import { Aperture, ChevronDown, Focus, Frame, Scan, Sun, type LucideIcon } from 'lucide-react';
 import type { Kind, Shot, Template, Visual } from './presets';
 import { ClipAction } from './StudioClips';
-import { clipUrl } from './presets';
+import { previewRoot, clipUrl } from './presets';
 
 export const modeCopy = {
   产品图: {
@@ -112,7 +112,7 @@ export function VideoTrack({
   shots: Shot[] | null;
   edit: (index: number) => void;
 }) {
-  const url = item.clip ? clipUrl(item.clip) : '/template-previews/' + item.base + '.mp4';
+  const url = item.clip ? clipUrl(item.clip) : previewRoot + item.base + '.mp4';
   const angles = item.parameters['镜头'].split(' → ');
   const duration = item.clip?.seconds || 8;
   return (

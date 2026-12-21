@@ -1,4 +1,4 @@
-import { clipUrl, type Asset, type Catalog, type Decision } from './presets';
+import { previewRoot, clipUrl, type Asset, type Catalog, type Decision } from './presets';
 
 // Read-only fixtures stay outside the job database. Only the user's notes are stored locally.
 type Example = {
@@ -149,9 +149,9 @@ export function exampleAssets(
       poster: clip
         ? clipUrl(clip, 'poster')
         : video
-          ? '/template-previews/' + base + '.webp'
+          ? previewRoot + base + '.webp'
           : undefined,
-      file: clip ? clipUrl(clip) : '/template-previews/' + e.file,
+      file: clip ? clipUrl(clip) : previewRoot + e.file,
       checks: clip?.checks,
       shots: t.scenes?.map((scene, i) => ({
         scene,
@@ -189,8 +189,8 @@ export function exampleAssets(
       state: error ? 'failed' : 'ready',
       stage: error ? (blocked ? '质量评分' : '检查上传素材') : '已入库',
       mime: video ? 'video/mp4' : 'image/webp',
-      file: error ? undefined : '/template-previews/' + name,
-      poster: video ? '/template-previews/' + base + '.webp' : undefined,
+      file: error ? undefined : previewRoot + name,
+      poster: video ? previewRoot + base + '.webp' : undefined,
       source: example.mode === 'import' ? '示例文件' : '文字创作',
       ...(typeof note === 'string'
         ? { feedback: note }

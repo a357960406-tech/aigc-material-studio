@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ChartNoAxesColumn, FileText, X } from 'lucide-react';
-import { studioRequest, type Asset, type Catalog, type Kind, type Template } from './presets';
+import { publicDemo, studioRequest, type Asset, type Catalog, type Kind, type Template } from './presets';
 
 type Facts = { product: string; selling: string; excerpt: boolean };
 export function DocumentImport({ apply }: { apply: (facts: Facts) => void }) {
@@ -27,6 +27,7 @@ export function DocumentImport({ apply }: { apply: (facts: Facts) => void }) {
       setBusy(false);
     }
   }
+  if (publicDemo) return null;
   return (
     <div className="doc-tool">
       <input

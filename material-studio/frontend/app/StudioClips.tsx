@@ -4,6 +4,8 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Camera, Check, Film, LoaderCircle, RotateCcw, UploadCloud, X } from 'lucide-react';
 import {
   clipUrl,
+  previewRoot,
+  publicDemo,
   studioRequest,
   StudioError,
   type Catalog,
@@ -14,6 +16,7 @@ import {
 export const ClipContext = createContext<(base: string) => void>(() => {});
 export function ClipAction({ base, label = '换成实拍' }: { base: string; label?: string }) {
   const open = useContext(ClipContext);
+  if (publicDemo) return null;
   return (
     <button
       type="button"
@@ -120,7 +123,7 @@ export function ClipManager({ templates, initial, close, apply }: Props) {
       setBusy(false);
     }
   }
-  const original = '/template-previews/' + current.example!.file;
+  const original = previewRoot + current.example!.file;
   const chosen = preview || (reset || !clip ? original : clipUrl(clip));
   const canApply = reset || (file && source && (unsupported || duration - start >= 1));
   return (

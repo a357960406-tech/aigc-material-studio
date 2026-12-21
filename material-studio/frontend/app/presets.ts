@@ -1,3 +1,6 @@
+export const publicDemo = process.env.NEXT_PUBLIC_STUDIO_DEMO === '1';
+export const studioBase = process.env.NEXT_PUBLIC_STUDIO_BASE || '';
+export const previewRoot = studioBase + '/template-previews/';
 export type Kind = '产品图' | '场景图' | '短视频';
 export type Visual = Record<string, string>;
 export type Clip = {
@@ -130,6 +133,10 @@ export class StudioError extends Error {
 }
 
 export async function studioRequest<T>(path: string, options?: RequestInit): Promise<T> {
+  if (publicDemo) {
+    const { demoRequest } = await import('./publicDemo');
+    return (await demoRequest(path, options)) as T;
+  }
   const response = await fetch('/api/studio/' + path, { cache: 'no-store', ...options });
   const result = await response.json().catch(() => null);
   if (!response.ok || !result) {

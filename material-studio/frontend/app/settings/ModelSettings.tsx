@@ -16,7 +16,7 @@ import {
   ScanEye,
   SlidersHorizontal,
 } from 'lucide-react';
-import { studioRequest, StudioError } from '../presets';
+import { publicDemo, studioRequest, StudioError } from '../presets';
 import './settings.css';
 
 const tasks = [
@@ -163,18 +163,20 @@ export function ModelSettings({
     <section className="body model-settings" aria-labelledby="model-heading">
       <div className="model-heading">
         <h1 id="model-heading">模型设置</h1>
-        <div className="model-actions">
-          {dirty && (
-            <button className="plain-btn" onClick={reset} disabled={busy}>
-              <RotateCcw size={15} />
-              撤销更改
+        {!publicDemo && (
+          <div className="model-actions">
+            {dirty && (
+              <button className="plain-btn" onClick={reset} disabled={busy}>
+                <RotateCcw size={15} />
+                撤销更改
+              </button>
+            )}
+            <button className="primary" disabled={!dirty || busy} onClick={save}>
+              {busy ? <LoaderCircle size={16} className="spinning" /> : <Check size={16} />}
+              {busy ? '正在保存' : '保存设置'}
             </button>
-          )}
-          <button className="primary" disabled={!dirty || busy} onClick={save}>
-            {busy ? <LoaderCircle size={16} className="spinning" /> : <Check size={16} />}
-            {busy ? '正在保存' : '保存设置'}
-          </button>
-        </div>
+          </div>
+        )}
         {success && (
           <p className="model-success" role="status">
             <CircleCheck size={15} />
@@ -199,12 +201,16 @@ export function ModelSettings({
       </div>
       <div className="local-hint">
         <MonitorCheck size={19} />
-        <span>体验案例、导入成品和替换实拍都可在本机完成，无需密钥。</span>
+        <span>
+          {publicDemo
+            ? '公开演示仅展示默认模型。要配置密钥或调用模型，请使用本地版。'
+            : '体验案例、导入成品和替换实拍都可在本机完成，无需密钥。'}
+        </span>
       </div>
       {!config ? (
         !error && <p role="status">正在读取模型设置…</p>
       ) : (
-        <div className="model-columns">
+        <div className={publicDemo ? '' : 'model-columns'}>
           <section className="card intake model-defaults">
             <h2>
               <SlidersHorizontal size={18} />
@@ -230,7 +236,7 @@ export function ModelSettings({
                   <div className="model-choice">
                     <select
                       aria-label={title + '模型'}
-                      disabled={busy || locked || !options.length}
+                      disabled={publicDemo || busy || locked || !options.length}
                       value={selected[key]}
                       onChange={(e) => {
                         const next = { ...models };
@@ -280,59 +286,61 @@ export function ModelSettings({
               </p>
             </details>
           </section>
-          <section className="card model-keys">
-            <h2>
-              <KeyRound size={18} />
-              服务商密钥
-            </h2>
-            <p>同一服务商的任务共用密钥，按需填写即可。</p>
-            {[...usage].map(([provider, titles]) => {
-              const fields = Object.entries(config.credentials[provider] || {});
-              const ready = fields.length > 0 && fields.every(([, field]) => field.set);
-              const pending = !!credentials[provider];
-              return (
-                <div className="provider-item" key={provider}>
-                  <div className="provider-name">
-                    <b>{providerName(provider)}</b>
-                    <span className={ready || pending ? 'has-key' : ''}>
-                      {ready && !pending ? <CircleCheck size={13} /> : <CircleDashed size={13} />}
-                      {pending ? '待保存' : ready ? '已配置' : '待配置'}
-                    </span>
+          {!publicDemo && (
+            <section className="card model-keys">
+              <h2>
+                <KeyRound size={18} />
+                服务商密钥
+              </h2>
+              <p>同一服务商的任务共用密钥，按需填写即可。</p>
+              {[...usage].map(([provider, titles]) => {
+                const fields = Object.entries(config.credentials[provider] || {});
+                const ready = fields.length > 0 && fields.every(([, field]) => field.set);
+                const pending = !!credentials[provider];
+                return (
+                  <div className="provider-item" key={provider}>
+                    <div className="provider-name">
+                      <b>{providerName(provider)}</b>
+                      <span className={ready || pending ? 'has-key' : ''}>
+                        {ready && !pending ? <CircleCheck size={13} /> : <CircleDashed size={13} />}
+                        {pending ? '待保存' : ready ? '已配置' : '待配置'}
+                      </span>
+                    </div>
+                    <small>{titles.join(' · ')}</small>
+                    {fields.map(([key, field]) =>
+                      field.locked ? (
+                        <small key={key} className="key-lock">
+                          <LockKeyhole size={13} />
+                          {keyNames[key]} 由运行环境管理
+                        </small>
+                      ) : (
+                        <input
+                          type="password"
+                          key={key}
+                          aria-label={providerName(provider) + ' ' + keyNames[key]}
+                          autoComplete="new-password"
+                          disabled={busy}
+                          spellCheck={false}
+                          maxLength={4096}
+                          placeholder={
+                            field.set
+                              ? '如需更换，输入新的 ' + keyNames[key]
+                              : '输入 ' + keyNames[key]
+                          }
+                          value={credentials[provider]?.[key] || ''}
+                          onChange={(e) => editKey(provider, key, e.target.value)}
+                        />
+                      ),
+                    )}
                   </div>
-                  <small>{titles.join(' · ')}</small>
-                  {fields.map(([key, field]) =>
-                    field.locked ? (
-                      <small key={key} className="key-lock">
-                        <LockKeyhole size={13} />
-                        {keyNames[key]} 由运行环境管理
-                      </small>
-                    ) : (
-                      <input
-                        type="password"
-                        key={key}
-                        aria-label={providerName(provider) + ' ' + keyNames[key]}
-                        autoComplete="new-password"
-                        disabled={busy}
-                        spellCheck={false}
-                        maxLength={4096}
-                        placeholder={
-                          field.set
-                            ? '如需更换，输入新的 ' + keyNames[key]
-                            : '输入 ' + keyNames[key]
-                        }
-                        value={credentials[provider]?.[key] || ''}
-                        onChange={(e) => editKey(provider, key, e.target.value)}
-                      />
-                    ),
-                  )}
-                </div>
-              );
-            })}
-            <div className="model-footnote">
-              <LockKeyhole size={14} />
-              <p>密钥保存在本机。保存时不调用模型，也不验证额度。实际生成和评测可能产生费用。</p>
-            </div>
-          </section>
+                );
+              })}
+              <div className="model-footnote">
+                <LockKeyhole size={14} />
+                <p>密钥保存在本机。保存时不调用模型，也不验证额度。实际生成和评测可能产生费用。</p>
+              </div>
+            </section>
+          )}
         </div>
       )}
     </section>

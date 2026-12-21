@@ -50,12 +50,12 @@ import { Products, DraftList, usePlan, Storyboard, PlanView } from './Campaign';
 import './campaign.css';
 import { ClipAction, ClipContext, ClipManager } from './StudioClips';
 import { modeCopy, PhotoControls, VideoTrack } from './ModeTools';
-import { clipUrl, type Visual, type Clip } from './presets';
+import { clipUrl, studioBase, previewRoot, publicDemo, type Visual, type Clip } from './presets';
 import './modes.css';
 
 export default function Home() {
   const [tab, setTab] = useState<'create' | 'templates' | 'history' | 'library'>('create');
-  const inSettings = usePathname() === '/settings';
+  const inSettings = usePathname().replace(/\/$/, '') === '/settings';
   const activeTab = inSettings ? 'settings' : tab;
   const [settingsDirty, setSettingsDirty] = useState(false);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
@@ -242,7 +242,10 @@ export default function Home() {
         if (active) setCatalog(config);
       })
       .catch(() => {
-        if (active) setMessage('模板加载失败，请检查后端后刷新页面。');
+        if (active)
+          setMessage(
+            publicDemo ? '模板加载失败，请刷新页面重试。' : '模板加载失败，请检查后端后刷新页面。',
+          );
       });
     return () => {
       active = false;
@@ -266,7 +269,7 @@ export default function Home() {
   function navigate(key: typeof tab, filter = '') {
     if (inSettings) {
       if (settingsDirty && !window.confirm('模型设置尚未保存，放弃更改并离开？')) return;
-      window.history.pushState(null, '', '/');
+      window.history.pushState(null, '', studioBase + '/');
     }
     setTab(key);
     setHistoryFilter(filter);
@@ -361,7 +364,7 @@ export default function Home() {
     setBusy(true);
     try {
       const clip = record ? record.clip : preset.clip;
-      const res = await fetch(clip ? clipUrl(clip) : '/template-previews/' + sample.file);
+      const res = await fetch(clip ? clipUrl(clip) : previewRoot + sample.file);
       if (!res.ok) throw Error();
       const blob = await res.blob();
       if (!previousBrief.current) rememberBrief();
@@ -446,11 +449,7 @@ export default function Home() {
       const builtIn = catalog?.templates.some((t) => t.example?.file === d.linked);
       const original = jobs.find((j) => j.id === d.linked && j.state === 'ready');
       const clip = catalog?.templates.find((t) => t.clip?.id === d.linked)?.clip;
-      const url = clip
-        ? clipUrl(clip)
-        : builtIn
-          ? '/template-previews/' + d.linked
-          : original?.file;
+      const url = clip ? clipUrl(clip) : builtIn ? previewRoot + d.linked : original?.file;
       if (!url) throw Error();
       const res = await fetch(url);
       if (!res.ok) throw Error();
@@ -594,7 +593,11 @@ export default function Home() {
       if ((source === '内置示例' || /^DEMO-P0[123]$/.test(profile?.sku || '')) && !showExamples)
         toggleExamples();
       navigate('history');
-      setMessage('已提交 ' + result.ids.length + ' 个任务，校验通过后自动入库。');
+      setMessage(
+        publicDemo
+          ? '已将 ' + result.ids.length + ' 份素材加入当前浏览器的演示素材库。'
+          : '已提交 ' + result.ids.length + ' 个任务，校验通过后自动入库。',
+      );
     } catch (error) {
       if (error instanceof StudioError && error.status < 500) lastRequest.current = null;
       setMessage(
@@ -720,14 +723,14 @@ export default function Home() {
           )}
           <a
             className="settings-link"
-            href="/settings"
+            href={studioBase + '/settings'}
             aria-current={inSettings ? 'page' : undefined}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
               e.preventDefault();
               if (!inSettings) {
                 setMessage('');
-                window.history.pushState(null, '', '/settings');
+                window.history.pushState(null, '', studioBase + '/settings');
                 window.scrollTo(0, 0);
               }
             }}
@@ -737,7 +740,7 @@ export default function Home() {
             <Settings size={17} />
             <span>模型设置</span>
           </a>
-          <span className="demo">本地演示</span>
+          <span className="demo">{publicDemo ? '公开演示' : '本地演示'}</span>
         </aside>
         <section className="content">
           {syncError && (
@@ -1097,7 +1100,7 @@ export default function Home() {
                       width={540}
                       height={720}
                       className="cover-media"
-                      src={'/template-previews/' + file.name}
+                      src={previewRoot + file.name}
                       alt={product + '参考图'}
                     />
                   ) : (
@@ -1169,7 +1172,7 @@ export default function Home() {
                         {type === '短视频'
                           ? '上传图片生成视频，或用文字先生成首帧再生成视频。'
                           : '上传参考图进行图生图，留空则使用文生图。'}
-                        模型调用可能产生费用。
+                        {!publicDemo && '模型调用可能产生费用。'}
                       </p>
                     )}
                     {mode === 'ai' && (
@@ -1381,10 +1384,17 @@ export default function Home() {
                         setStyles={setExtraStyles}
                       />
                     )}
-                    {mode === 'ai' && missing.length > 0 && (
+                    {publicDemo && (
+                      <p className="mode-note">
+                        {mode === 'ai'
+                          ? '公开演示可编辑和保存方案。实际生成请使用本地版，或切换到「导入成品」体验入库。'
+                          : '素材仅保存到当前浏览器。演示版只预检文案，不执行画面审核。'}
+                      </p>
+                    )}
+                    {!publicDemo && mode === 'ai' && missing.length > 0 && (
                       <p className="mode-note">
                         待配置模型：{missing.join('、')}。
-                        <a href="/settings" target="_blank" rel="noreferrer">
+                        <a href={studioBase + '/settings'} target="_blank" rel="noreferrer">
                           模型设置
                         </a>
                         <button
@@ -1435,13 +1445,17 @@ export default function Home() {
                         <button className="primary submit" onClick={add} disabled={!canSubmit}>
                           {busy
                             ? '正在提交…'
-                            : mode === 'ai'
-                              ? taskCount > 1
-                                ? '批量生成 ' + taskCount + ' 份并校验'
-                                : '生成、校验并入库'
-                              : taskCount > 1
-                                ? '批量校验并入库 ' + taskCount + ' 份'
-                                : '校验并入库'}{' '}
+                            : publicDemo
+                              ? mode === 'ai'
+                                ? '本地版可生成'
+                                : '加入演示素材库'
+                              : mode === 'ai'
+                                ? taskCount > 1
+                                  ? '批量生成 ' + taskCount + ' 份并校验'
+                                  : '生成、校验并入库'
+                                : taskCount > 1
+                                  ? '批量校验并入库 ' + taskCount + ' 份'
+                                  : '校验并入库'}{' '}
                           →
                         </button>
                       </div>
