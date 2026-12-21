@@ -84,16 +84,17 @@ function SocialLoop({ item, detail = false }: { item: Post; detail?: boolean }) 
           />
         )}
       </div>
-      <button
-        type="button"
-        className="post-play"
-        aria-label={item.title + ' · ' + action}
-        title={action}
-        onClick={() => setManual(!active)}
-      >
-        <Icon size={12} fill="currentColor" />
-        {active ? '5 秒循环' : '播放 5 秒'}
-      </button>
+      {detail && (
+        <button
+          type="button"
+          className="post-play"
+          aria-label={action}
+          title={action}
+          onClick={() => setManual(!active)}
+        >
+          <Icon size={15} fill="currentColor" />
+        </button>
+      )}
     </>
   );
 }
@@ -131,6 +132,7 @@ export function TikTokDetail({ item, onClose }: { item: Post; onClose: () => voi
 
 export function TikTokPreview({ item, onView }: { item: Post; onView: (item: Post) => void }) {
   const creator = item.href.split('/')[3];
+  const { icon: TagIcon, label, color } = item.tag;
   return (
     <article className="shelf-post">
       <div className="shelf-cover">
@@ -139,10 +141,13 @@ export function TikTokPreview({ item, onView }: { item: Post; onView: (item: Pos
           type="button"
           className="post-open"
           aria-haspopup="dialog"
-          aria-label={'放大预览 · ' + item.title}
+          aria-label={'放大预览 · ' + item.title + ' · ' + label}
           onClick={() => onView(item)}
         >
-          <span className="cover-tag">动效示意</span>
+          <span className="cover-tag">
+            <TagIcon aria-hidden="true" size={13} color={color} strokeWidth={2.4} />
+            {label}
+          </span>
         </button>
         <a
           className="cover-action"

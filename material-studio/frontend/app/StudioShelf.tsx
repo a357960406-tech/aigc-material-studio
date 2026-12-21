@@ -35,7 +35,7 @@ function ReferenceGrid({ section }: { section: keyof typeof references }) {
   const [query, setQuery] = useState('');
   const [post, setPost] = useState<Post | null>(null);
   const [searching, setSearching] = useState(false);
-  const items = references[section];
+  const items: Array<(typeof references)[keyof typeof references][number]> = references[section];
   const categories = ['全部', ...new Set(items.map((item) => item.category))];
   const visible = items.filter(
     (item) =>
@@ -44,6 +44,7 @@ function ReferenceGrid({ section }: { section: keyof typeof references }) {
         item.title,
         item.category,
         item.brand,
+        'tag' in item ? item.tag.label : '',
         new URL(item.href).hostname,
         new URL(item.href).pathname.split('/')[1],
       ]
@@ -79,7 +80,7 @@ function ReferenceGrid({ section }: { section: keyof typeof references }) {
           className="shelf-query"
           type="search"
           aria-label="搜索案例或品牌"
-          placeholder="搜索案例、品牌或来源"
+          placeholder={section === '社媒爆款' ? '搜索案例、标签、品牌或来源' : '搜索案例、品牌或来源'}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -87,7 +88,7 @@ function ReferenceGrid({ section }: { section: keyof typeof references }) {
       {visible.length ? (
         <div className="shelf-grid">
           {visible.map((item) => {
-            if (section === '社媒爆款')
+            if ('tag' in item)
               return <TikTokPreview key={item.href} item={item} onView={setPost} />;
             const site = item.href.includes('behance.net') ? 'Behance' : 'Dieline';
             return (
@@ -132,7 +133,7 @@ function ReferenceGrid({ section }: { section: keyof typeof references }) {
       {post && <TikTokDetail item={post} onClose={() => setPost(null)} />}
       <p className="shelf-caption">
         {section === '社媒爆款'
-          ? '精选商品案例，非实时排行。卡片循环展示 5 秒品类动效，点击可放大，右上角箭头打开 TikTok 原视频。'
+          ? '精选商品案例，非实时排行。卡片为品类示意，点击可放大，右上角箭头打开 TikTok 原视频。'
           : '封面为品类示意图，点击卡片在新标签页查看原作。'}
       </p>
     </>

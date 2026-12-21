@@ -440,8 +440,9 @@ body:has(.remix-dialog[open]) {overflow:hidden}
 @keyframes social-pulse {0%,30%,53%,100% {opacity:.05;transform:scale(.8)} 20%,43%,68% {opacity:.85;transform:scale(1.18)}}
 @keyframes social-sun {0%,100% {transform:translateX(-12%)} 50% {transform:translateX(12%)}}
 .shelf-post .post-open:focus-visible {outline-offset:-3px}
+.shelf-post .cover-tag {gap:4px;background:#101113ad;white-space:nowrap}
 .shelf-post .cover-action:hover {background:var(--aqua);color:#121315}
-.post-play {position:absolute;z-index:1;bottom:8px;left:8px;border-radius:20px;background:#141417b8;backdrop-filter:blur(8px);color:white;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;font-size:12px}
+.post-play {position:absolute;bottom:12px;left:12px;width:36px;height:36px;border-radius:50%;background:#141417b8;backdrop-filter:blur(8px);color:white;display:grid;place-items:center}
 .post-play:hover {background:#101214}
 .post-title {display:block;width:100%;text-align:left}
 .shelf-actions {display:flex;align-items:center;gap:16px;margin-left:auto}
@@ -461,6 +462,3 @@ html:has(.post-detail[open]) {overflow:hidden;scrollbar-gutter:stable}
  .post-toolbar :is(button,a) {font-size:12px;gap:3px}
 }
 .post-title:hover {color:var(--aqua)}
-@container (max-width:740px) {
- .post-play {font-size:11px;bottom:6px;left:6px;padding:5px 8px}
-}

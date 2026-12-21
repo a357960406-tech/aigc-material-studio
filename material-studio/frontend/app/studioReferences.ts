@@ -1,9 +1,20 @@
+import { Clapperboard, Focus, Leaf, Sparkles, Zap } from 'lucide-react';
+
+const tags = {
+  steps: { label: '步骤拆解', icon: Clapperboard, color: '#c6f779' },
+  review: { label: '上手实测', icon: Zap, color: '#ff997b' },
+  lifestyle: { label: '场景种草', icon: Leaf, color: '#82ece2' },
+  light: { label: '氛围感', icon: Sparkles, color: '#ffda8c' },
+  detail: { label: '细节特写', icon: Focus, color: '#8eddf9' },
+};
+
 // Each preview is a five-second studio clip or animated cover. Only href points to the creator’s post.
 export const references = {
   社媒爆款: [
     {
       category: '咖啡器具',
       title: '摩卡壶冲煮演示',
+      tag: tags.steps,
       brand: '摩卡壶',
       cover: 'espresso',
       preview: 'social-espresso',
@@ -12,6 +23,7 @@ export const references = {
     {
       category: '个护美妆',
       title: '护发精油使用实测',
+      tag: tags.review,
       brand: 'Mise En Scène',
       cover: 'serum',
       preview: 'social-serum',
@@ -20,6 +32,7 @@ export const references = {
     {
       category: '数码音频',
       title: '复古蓝牙音箱实拍',
+      tag: tags.lifestyle,
       brand: 'Marshall Acton III',
       cover: 'scene-desk',
       href: 'https://www.tiktok.com/@baewired/video/7483770938723405098',
@@ -27,6 +40,7 @@ export const references = {
     {
       category: '家居日用',
       title: '彩玻台灯点亮效果',
+      tag: tags.light,
       brand: 'Tiffany 风格台灯',
       cover: 'studio-0',
       preview: 'studio',
@@ -35,6 +49,7 @@ export const references = {
     {
       category: '家居日用',
       title: '旋转烛台的光影',
+      tag: tags.light,
       brand: '旋转烛台',
       cover: 'candlelight',
       preview: 'social-candlelight',
@@ -43,6 +58,7 @@ export const references = {
     {
       category: '数码音频',
       title: '头戴式耳机体验',
+      tag: tags.detail,
       brand: 'Sony XM5',
       cover: 'texture-1',
       href: 'https://www.tiktok.com/@lifewithlulz/video/7519616595472239877',
@@ -50,6 +66,7 @@ export const references = {
     {
       category: '个护美妆',
       title: '精华沐浴露体验',
+      tag: tags.lifestyle,
       brand: 'Olay',
       cover: 'scene-bath',
       href: 'https://www.tiktok.com/@kellystrackofficial/video/7458411232681561390',
@@ -57,6 +74,7 @@ export const references = {
     {
       category: '咖啡器具',
       title: '冷萃咖啡壶怎么用',
+      tag: tags.steps,
       brand: 'Takeya',
       cover: 'life-0',
       preview: 'life',
