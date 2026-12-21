@@ -34,7 +34,7 @@ await_studio() {
   exit 1
 }
 if [ ! -x "$python" ] || ! command -v node >/dev/null || [ ! -e "$root/frontend/node_modules/next/dist/bin/next" ]; then
-  echo "找不到项目中的 Python 环境、Node.js 或网页依赖，请先恢复本机开发环境。"
+  echo "启动所需的依赖不完整，请按 README 中「在 macOS 上运行」的步骤安装后重试。"
   exit 1
 fi
 if ! studio_ready "http://127.0.0.1:8000"; then
@@ -51,7 +51,7 @@ if ! studio_ready "$address"; then
   web_pid=$!
   await_studio "$address" "$web_pid"
 fi
-echo "素材工厂已就绪，请访问 $address/"
+echo "AIGC 素材工厂已就绪，请访问 $address/"
 if [ "$#" = 0 ]; then open "$address/"; fi
 if [ -n "$web_pid$api_pid" ]; then
   echo "演示时请保留此窗口，结束后按 Control + C 停止本窗口启动的服务。"
